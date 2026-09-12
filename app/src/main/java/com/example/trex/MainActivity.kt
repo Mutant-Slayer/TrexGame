@@ -1,16 +1,18 @@
 package com.example.trex
 
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import com.example.trex.ui.theme.TrexTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,28 +22,22 @@ class MainActivity : ComponentActivity() {
         setContent {
             TrexTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                    val context = LocalContext.current
+                    val trexDrawable: Drawable =
+                        ContextCompat.getDrawable(context, R.drawable.dino)!!
+                    val obstacleDrawable: Drawable =
+                        ContextCompat.getDrawable(context, R.drawable.tree)!!
+
+                    TRexGame(
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .fillMaxSize()
+                            .background(color = Color.White),
+                        trexDrawable = trexDrawable,
+                        obstacleDrawable = obstacleDrawable
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TrexTheme {
-        Greeting("Android")
     }
 }
